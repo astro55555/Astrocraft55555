@@ -1,58 +1,78 @@
-// ASTROCRAFT WEBSITE
-// Entrance Animation + Scroll Reveal
+// ASTROCRAFT55555
+// Sequential Opening + Scroll Reveal
 
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // AUTOMATIC COPYRIGHT YEAR
+    // Automatic copyright year
     const year = document.getElementById("year");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
-    // FIND ANIMATION ELEMENTS
-    const revealElements = document.querySelectorAll(".reveal");
+    // Detect reduced motion preference
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    // FALLBACK IF INTERSECTION OBSERVER IS UNSUPPORTED
-    if (!("IntersectionObserver" in window)) {
-        revealElements.forEach(element => {
-            element.classList.add("show");
+    // Opening animation sequence
+    const introItems = document.querySelectorAll(".intro-item");
+    const introIcons = document.querySelectorAll(".intro-icon");
+
+    if (!reduceMotion) {
+
+        introItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 180}ms`;
         });
 
-        return;
+        introIcons.forEach((icon, index) => {
+            icon.style.animationDelay =
+                `${850 + index * 180}ms`;
+        });
+
     }
 
-    // SCROLL REVEAL OBSERVER
-    const observer = new IntersectionObserver((entries) => {
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(".reveal");
 
-        entries.forEach(entry => {
+    if (reduceMotion ||
+        !("IntersectionObserver" in window)) {
 
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("show");
-
-                // Stop observing after animation
-                observer.unobserve(entry.target);
-            }
-
+        revealItems.forEach(item => {
+            item.classList.add("show");
         });
 
-    }, {
-        threshold: 0.15,
-        rootMargin: "0px 0px -30px 0px"
-    });
+    } else {
 
-    // OBSERVE ALL ELEMENTS
-    revealElements.forEach((element, index) => {
+        const observer = new IntersectionObserver(
+            (entries) => {
 
-        // Small stagger between sections
-        element.style.transitionDelay = `${Math.min(index * 100, 300)}ms`;
+                entries.forEach(entry => {
 
-        observer.observe(element);
+                    if (entry.isIntersecting) {
 
-    });
+                        entry.target.classList.add("show");
 
-    console.log("Welcome to AstroCraft!");
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -25px 0px"
+            }
+        );
+
+        revealItems.forEach(item => {
+            observer.observe(item);
+        });
+
+    }
+
+    console.log("Welc
+                ome to AstroCraft!");
 });
