@@ -1,44 +1,54 @@
 // ASTROCRAFT55555
-// Sequential Opening + Scroll Reveal
+// Opening Animation + Scroll Reveal
 
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Automatic copyright year
+    // COPYRIGHT YEAR
     const year = document.getElementById("year");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
-    // Detect reduced motion preference
+
+    // OPENING ANIMATION
+    const introItems = document.querySelectorAll(".intro-item");
+    const introIcons = document.querySelectorAll(".intro-icon");
+
     const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Opening animation sequence
-    const introItems = document.querySelectorAll(".intro-item");
-    const introIcons = document.querySelectorAll(".intro-icon");
-
     if (!reduceMotion) {
 
+        // Profile, name and descriptions
         introItems.forEach((item, index) => {
-            item.style.animationDelay = `${index * 180}ms`;
+
+            item.style.animationDelay =
+                `${index * 180}ms`;
+
         });
 
+        // Social icons appear after profile text
         introIcons.forEach((icon, index) => {
+
             icon.style.animationDelay =
                 `${850 + index * 180}ms`;
+
         });
 
     }
 
-    // Scroll reveal
+
+    // SCROLL REVEAL
     const revealItems = document.querySelectorAll(".reveal");
 
-    if (reduceMotion ||
-        !("IntersectionObserver" in window)) {
+    if (
+        reduceMotion ||
+        !("IntersectionObserver" in window)
+    ) {
 
         revealItems.forEach(item => {
             item.classList.add("show");
@@ -47,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
 
         const observer = new IntersectionObserver(
+
             (entries) => {
 
                 entries.forEach(entry => {
@@ -56,15 +67,18 @@ document.addEventListener("DOMContentLoaded", () => {
                         entry.target.classList.add("show");
 
                         observer.unobserve(entry.target);
+
                     }
 
                 });
 
             },
+
             {
                 threshold: 0.12,
                 rootMargin: "0px 0px -25px 0px"
             }
+
         );
 
         revealItems.forEach(item => {
@@ -73,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    console.log("Welc
-                ome to AstroCraft!");
+    console.
+        log("Welcome to AstroCraft!");
+
 });
