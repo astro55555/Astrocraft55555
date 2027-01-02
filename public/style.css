@@ -10,7 +10,26 @@
 /* BODY */
 body {
     min-height: 100vh;
-    background: #100B18;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(65, 105, 225, 0.28),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at top right,
+            rgba(147, 51, 234, 0.28),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #0B1020 0%,
+            #15102B 50%,
+            #100B18 100%
+        );
+
+    background-attachment: fixed;
     color: #F5EEFF;
     font-family: Arial, sans-serif;
     padding: 40px 20px;
