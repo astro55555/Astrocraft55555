@@ -236,18 +236,22 @@ footer p {
 
 /* =====================================
    OPENING ANIMATION
+   ORIGINAL + ZOOM + FADE
 ===================================== */
 
-/* Initial elements */
+/* Profile, name and descriptions */
 
 .js .intro-item {
     opacity: 0;
 
-    transform: translateY(22px);
+    transform:
+        translateY(22px)
+        scale(0.88);
 
     animation: introFade 0.7s
         cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
 
 /* Avatar */
 
@@ -257,34 +261,43 @@ footer p {
     animation-name: introZoom;
 }
 
+
 /* Social icons */
 
 .js .intro-icon {
     opacity: 0;
 
-    transform: translateY(15px);
+    transform:
+        translateY(15px)
+        scale(0.75);
 
-    animation: introIcon 0.5s ease forwards;
+    animation: introIcon 0.5s
+        cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 
 /* =========================
-   KEYFRAMES
+   OPENING KEYFRAMES
 ========================= */
 
 @keyframes introFade {
 
     from {
         opacity: 0;
-        transform: translateY(22px);
+        transform:
+            translateY(22px)
+            scale(0.88);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform:
+            translateY(0)
+            scale(1);
     }
 
 }
+
 
 @keyframes introZoom {
 
@@ -300,16 +313,21 @@ footer p {
 
 }
 
+
 @keyframes introIcon {
 
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform:
+            translateY(15px)
+            scale(0.75);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform:
+            translateY(0)
+            scale(1);
     }
 
 }
@@ -317,21 +335,41 @@ footer p {
 
 /* =====================================
    SCROLL REVEAL
+   ORIGINAL SLIDE + ZOOM + FADE
 ===================================== */
 
 .js .reveal {
     opacity: 0;
 
-    transform: translateY(25px);
+    transform:
+        translateY(25px)
+        scale(0.88);
 
     transition:
         opacity 0.7s ease,
         transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: opacity, transform;
 }
+
+
+/* When visible */
 
 .js .reveal.show {
     opacity: 1;
-    transform: translateY(0);
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* Keep button hover animation */
+
+.js .link-button.reveal.show:hover {
+    transform:
+        translateY(-3px)
+        scale(1);
 }
 
 
