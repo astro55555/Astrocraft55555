@@ -1,11 +1,14 @@
 // ASTROCRAFT55555
-// Opening Animation + Scroll Reveal
+// Original Opening Animation + Zoom Fade + Scroll Reveal
 
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // =========================
     // COPYRIGHT YEAR
+    // =========================
+
     const year = document.getElementById("year");
 
     if (year) {
@@ -13,13 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // OPENING ANIMATION
-    const introItems = document.querySelectorAll(".intro-item");
-    const introIcons = document.querySelectorAll(".intro-icon");
+    // =========================
+    // REDUCED MOTION
+    // =========================
 
     const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
+
+
+    // =========================
+    // OPENING ANIMATION
+    // =========================
+
+    const introItems = document.querySelectorAll(".intro-item");
+    const introIcons = document.querySelectorAll(".intro-icon");
 
     if (!reduceMotion) {
 
@@ -30,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${index * 180}ms`;
 
         });
+
 
         // Social icons appear after profile text
         introIcons.forEach((icon, index) => {
@@ -42,7 +54,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    // =========================
     // SCROLL REVEAL
+    // =========================
+
     const revealItems = document.querySelectorAll(".reveal");
 
     if (
@@ -56,6 +71,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } else {
 
+        // Stagger animation inside each section
+        const groups = document.querySelectorAll(".group");
+
+        groups.forEach(group => {
+
+            const children = group.querySelectorAll(".reveal");
+
+            children.forEach((item, index) => {
+
+                item.style.transitionDelay =
+                    `${index * 120}ms`;
+
+            });
+
+        });
+
+
+        // Footer animation delay
+        const footerItems = document.querySelectorAll("footer .reveal");
+
+        footerItems.forEach((item, index) => {
+
+            item.style.transitionDelay =
+                `${index * 140}ms`;
+
+        });
+
+
+        // Observe individual elements
         const observer = new IntersectionObserver(
 
             (entries) => {
@@ -81,13 +125,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         );
 
+
         revealItems.forEach(item => {
             observer.observe(item);
         });
 
+ 
     }
 
-    console.
-        log("Welcome to AstroCraft!");
+
+    console.log("Welcome to AstroCraft!");
 
 });
