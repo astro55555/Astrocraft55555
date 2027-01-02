@@ -1,316 +1,90 @@
-/* ASTROCRAFT - DARK PURPLE THEME */
-
-/* RESET */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* BODY */
-body {
-    min-height: 100vh;
-
-    background:
-        radial-gradient(
-            ellipse at top left,
-            rgba(65, 105, 225, 0.28),
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at top right,
-            rgba(147, 51, 234, 0.28),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #0B1020 0%,
-            #15102B 50%,
-            #100B18 100%
-        );
-
-    background-attachment: fixed;
-    color: #F5EEFF;
-    font-family: Arial, sans-serif;
-    padding: 40px 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-}
-
-/* PROFILE */
-.profile {
-    text-align: center;
-    margin-bottom: 38px;
-}
-
-.avatar {
-    width: 110px;
-    height: 110px;
-    background: #2B1D3D;
-    border: 2px solid #9B6BD3;
-    border-radius: 50%;
-    overflow: hidden;
-    display: block;
-    object-fit: cover;
-    margin: 0 auto 20px;
-    box-shadow: 0 0 25px #9B6BD355;
-}
-
-.profile h1 {
-    font-size: 25px;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-.profile p {
-    color: #B9A4CC;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.welcome {
-    margin-top: 5px;
-}
-
-/* SOCIAL ICONS */
-.social-icons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-top: 22px;
-}
-
-.social-icons a {
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #21172E;
-    border: 1px solid #4A365E;
-    border-radius: 50%;
-    transition: 0.25s ease;
-}
-
-.social-icons a:hover {
-    background: #38264B;
-    border-color: #C29AFF;
-    transform: translateY(-3px);
-}
-
-.social-icons img {
-    width: 19px;
-    height: 19px;
-    object-fit: contain;
-    display: block;
-}
-
-/* GROUP SECTIONS */
-.group {
-    width: 100%;
-    margin-bottom: 30px;
-}
-
-.group h2 {
-    text-align: center;
-    color: #C29AFF;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-/* LINK BUTTONS */
-.link-button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 66px;
-    padding: 16px 20px;
-    margin-bottom: 13px;
-    text-decoration: none;
-    color: #F5EEFF;
-    background: #21172E;
-    border: 1px solid #4A365E;
-    border-radius: 14px;
-    font-size: 15px;
-    font-weight: bold;
-    transition: 0.25s ease;
-    overflow: hidden;
-}
-
-.link-button:hover {
-    background: #38264B;
-    border-color: #C29AFF;
-    transform: translateY(-3px);
-}
-
-.link-button:active {
-    transform: scale(0.97);
-}
-
-/* BUTTON ICONS */
-.link-button img {
-    width: 22px;
-    height: 22px;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
-
-.link-button .emoji-icon {
-    width: 22px;
-    height: 22px;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.link-button span:not(.emoji-icon) {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.link-button b {
-    font-size: 18px;
-    color: #C29AFF;
-    margin-left: 10px;
-    font-weight: normal;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    color: #A78BFA;
-    font-size: 12px;
-    margin-top: 40px;
-    line-height: 1.8;
-}
-
-footer p {
-    margin-top: 12px;
-    color: #806C98;
-}
-
 /* =================================
-   ASTROCRAFT ANIMATION SYSTEM
+   ASTROCRAFT OPENING ANIMATION
 ================================= */
 
-/* Initial state */
-.js .reveal {
+/* Initial animation state */
+.js .intro-item {
     opacity: 0;
-    transform: translateY(24px);
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-
-    will-change: opacity, transform;
+    transform: translateY(25px);
+    animation: astroIntro 0.75s
+        cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Visible state */
+/* Profile image zoom */
+.js .avatar.intro-item {
+    transform: scale(0.75);
+    animation-name: astroAvatar;
+}
+
+/* Social icons */
+.js .intro-icon {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: astroIcon 0.55s ease forwards;
+}
+
+/* Main entrance */
+@keyframes astroIntro {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Avatar entrance */
+@keyframes astroAvatar {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Social icon entrance */
+@keyframes astroIcon {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll reveal */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .js .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Profile avatar entrance */
-.avatar {
-    transition:
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.3s ease;
-}
-
-.js .profile:not(.show) .avatar {
-    transform: scale(0.8);
-}
-
-.js .profile.show .avatar {
-    transform: scale(1);
-}
-
-/* Social icons stagger */
-.social-icons a {
-    transition:
-        opacity 0.5s ease,
-        transform 0.5s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
-}
-
-.js .profile:not(.show) .social-icons a {
-    opacity: 0;
-    transform: translateY(12px);
-}
-
-.js .profile.show .social-icons a {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.js .profile.show .social-icons a:nth-child(1) {
-    transition-delay: 0.25s;
-}
-
-.js .profile.show .social-icons a:nth-child(2) {
-    transition-delay: 0.38s;
-}
-
-.js .profile.show .social-icons a:nth-child(3) {
-    transition-delay: 0.51s;
-}
-
-/* Smooth hover */
-.link-button,
-.social-icons a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Accessibility: reduced motion */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
+    .js .intro-item,
+    .js .intro-icon,
     .js .reveal {
-        opacity: 1;
-        transform: none;
-    }
-
-    .js .profile:not(.show) .social-icons a {
-        opacity: 1;
-        transform: none;
-    }
-
-    .js .profile:not(.show) .avatar {
-        transform: none;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 400px) {
-    body {
-        padding: 30px 16px;
-    }
-
-    .profile h1 {
-        font-size: 21px;
-    }
-
-    .link-button {
-        padding: 15px 17px;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !impor
+            tant;
     }
 }
